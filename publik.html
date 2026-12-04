@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Website resmi SDN 1 Tinggarjaya - mudah dikelola guru, posting berita terbaru, pengumuman, tugas kelas, dan dokumentasi kegiatan.">
+<title>SDN 1 Tinggarjaya — Website Sekolah</title>
+<style>
+  :root{
+    --biru:#1e3a8a; --biru-2:#2563eb; --biru-muda:#dbeafe; --emas:#f59e0b;
+    --emas-2:#fbbf24; --hijau:#059669; --merah:#dc2626; --tinta:#0f172a;
+    --abu:#475569; --abu-2:#64748b; --abu-muda:#f1f5f9; --abu-bg:#f8fafc;
+    --putih:#ffffff; --garis:#e2e8f0; --bayang:0 10px 25px -5px rgba(15,23,42,.12),0 8px 10px -6px rgba(15,23,42,.08);
+    --bayang-lg:0 20px 40px -10px rgba(15,23,42,.18);
+    --r:14px; --r-sm:10px; --r-lg:22px;
+    --ff:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    --trans:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--ff);color:var(--tinta);background:var(--putih);line-height:1.65;overflow-x:hidden}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--biru-2);text-decoration:none;transition:color .2s var(--trans)}
+  a:hover{color:var(--biru)}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  ul{list-style:none}
+  :focus-visible{outline:3px solid var(--emas);outline-offset:2px;border-radius:4px}
+
+  /* ====== TATA LETAK ====== */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+  section{padding:clamp(48px,7vw,88px) 0;scroll-margin-top:78px}
+  .sec-head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+  .sec-tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--emas);background:#fffbeb;padding:6px 14px;border-radius:999px;border:1px solid #fde68a;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;color:var(--biru);line-height:1.2}
+  .sec-head p{margin-top:12px;color:var(--abu);max-width:640px;margin-left:auto;margin-right:auto;font-size:1.02rem}
+
+  /* ====== TOMBOL ====== */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.96rem;transition:all .25s var(--trans);white-space:nowrap;border:2px solid transparent}
+  .btn-utama{background:linear-gradient(135deg,var(--biru),var(--biru-2));color:#fff;box-shadow:0 8px 18px -6px rgba(37,99,235,.5)}
+  .btn-utama:hover{transform:translateY(-3px);box-shadow:0 14px 26px -8px rgba(37,99,235,.55);color:#fff}
+  .btn-emas{background:linear-gradient(135deg,var(--emas),var(--emas-2));color:#fff;box-shadow:0 8px 18px -6px rgba(245,158,11,.5)}
+  .btn-emas:hover{transform:translateY(-3px);box-shadow:0 14px 26px -8px rgba(245,158,11,.55);color:#fff}
+  .btn-ghost{background:var(--putih);color:var(--biru);border-color:var(--garis)}
+  .btn-ghost:hover{border-color:var(--biru);background:var(--biru-muda);color:var(--biru)}
+  .btn-hijau{background:linear-gradient(135deg,var(--hijau),#10b981);color:#fff;box-shadow:0 8px 18px -6px rgba(5,150,105,.5)}
+  .btn-hijau:hover{transform:translateY(-3px);color:#fff}
+  .btn-danger{background:var(--merah);color:#fff;padding:7px 12px;font-size:.82rem;border-radius:8px}
+  .btn-danger:hover{background:#b91c1c}
+
+  /* ====== NAVBAR ====== */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--garis);transition:box-shadow .3s var(--trans)}
+  header.nav.gulir{box-shadow:0 4px 14px rgba(15,23,42,.08)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--biru);font-weight:800}
+  .brand-logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--biru),var(--biru-2));display:grid;place-items:center;color:#fff;font-size:1.3rem;box-shadow:0 6px 14px -4px rgba(37,99,235,.5);flex-shrink:0}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text .b1{font-size:1.08rem;letter-spacing:.01em}
+  .brand-text .b2{font-size:.72rem;color:var(--abu-2);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .menu{display:flex;align-items:center;gap:2px}
+  .menu a{color:var(--tinta);font-weight:600;font-size:.94rem;padding:9px 13px;border-radius:10px;transition:all .2s var(--trans);position:relative}
+  .menu a:hover{color:var(--biru);background:var(--biru-muda)}
+  .menu a.aktif{color:var(--biru);background:var(--biru-muda)}
+  .nav-aksi{display:flex;align-items:center;gap:10px}
+  .btn-kelola{background:linear-gradient(135deg,var(--emas),var(--emas-2));color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 14px -4px rgba(245,158,11,.5);transition:transform .2s var(--trans)}
+  .btn-kelola:hover{transform:translateY(-2px);color:#fff}
+  .hamburger{display:none;width:44px;height:44px;border-radius:10px;background:var(--abu-muda);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .hamburger span{width:22px;height:2.5px;background:var(--biru);border-radius:2px;transition:all .3s var(--trans)}
+  .hamburger.aktif span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .hamburger.aktif span:nth-child(2){opacity:0}
+  .hamburger.aktif span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  /* ====== HERO ====== */
+  .hero{position:relative;min-height:clamp(560px,92vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate;padding-top:70px}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,#0f1f4d 0%,#1e3a8a 45%,#2563eb 100%)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+    radial-gradient(circle at 20% 30%,rgba(245,158,11,.25),transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(16,185,129,.22),transparent 45%),
+    radial-gradient(circle at 50% 90%,rgba(96,165,250,.18),transparent 50%)}
+  .hero-bola{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;z-index:-1;animation:mengambang 14s ease-in-out infinite}
+  .hero-bola.b1{width:140px;height:140px;background:var(--emas);top:18%;left:8%}
+  .hero-bola.b2{width:90px;height:90px;background:#10b981;bottom:22%;right:12%;animation-delay:-4s}
+  .hero-bola.b3{width:60px;height:60px;background:#60a5fa;top:60%;left:18%;animation-delay:-8s}
+  @keyframes mengambang{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-30px) translateX(18px)}}
+  .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.04em;margin-bottom:18px;backdrop-filter:blur(8px)}
+  .hero-tag .titik{width:8px;height:8px;border-radius:50%;background:var(--emas-2);box-shadow:0 0 0 0 rgba(251,191,36,.7);animation:denyut 2s infinite}
+  @keyframes denyut{0%{box-shadow:0 0 0 0 rgba(251,191,36,.7)}70%{box-shadow:0 0 0 12px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
+  .hero h1{font-size:clamp(2.1rem,5.5vw,3.8rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+  .hero h1 span{background:linear-gradient(90deg,var(--emas-2),#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(1rem,2vw,1.18rem);color:rgba(255,255,255,.88);max-width:540px;margin-bottom:28px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+  .hero-stat{display:flex;gap:clamp(18px,4vw,38px);flex-wrap:wrap}
+  .hero-stat .st b{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--emas-2)}
+  .hero-stat .st span{font-size:.82rem;color:rgba(255,255,255,.78);font-weight:500}
+  .hero-kartu{position:relative;display:grid;gap:14px}
+  .hero-kartu .kk{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);border-radius:var(--r);padding:18px 20px;display:flex;gap:14px;align-items:center;transition:transform .3s var(--trans)}
+  .hero-kartu .kk:hover{transform:translateY(-4px) scale(1.02)}
+  .hero-kartu .kk .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;flex-shrink:0}
+  .hero-kartu .kk:nth-child(1) .ic{background:rgba(245,158,11,.3)}
+  .hero-kartu .kk:nth-child(2) .ic{background:rgba(16,185,129,.3)}
+  .hero-kartu .kk:nth-child(3) .ic{background:rgba(96,165,250,.3)}
+  .hero-kartu .kk b{display:block;font-size:.98rem;color:#fff}
+  .hero-kartu .kk small{color:rgba(255,255,255,.78);font-size:.8rem}
+
+  /* ====== KARTU UMUM ====== */
+  .grid{display:grid;gap:clamp(16px,2.5vw,24px)}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:var(--r);padding:clamp(20px,2.5vw,28px);transition:transform .3s var(--trans),box-shadow .3s var(--trans);position:relative}
+  .kartu:hover{transform:translateY(-6px);box-shadow:var(--bayang-lg);border-color:transparent}
+  .kartu-ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:16px}
+  .kartu h3{font-size:1.12rem;font-weight:700;color:var(--biru);margin-bottom:8px}
+  .kartu p{color:var(--abu);font-size:.95rem}
+  .kartu .link-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:.88rem;color:var(--biru-2)}
+  .kartu .link-more:hover{gap:10px}
+
+  /* ====== BERITA ====== */
+  #berita{background:var(--abu-bg)}
+  .berita-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .kartu-berita{overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .kartu-berita .gb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--biru),var(--biru-2));display:grid;place-items:center;color:#fff;font-size:2.4rem;overflow:hidden;position:relative}
+  .kartu-berita .gb img{width:100%;height:100%;object-fit:cover}
+  .kartu-berita .gb .ph{font-size:2.4rem;opacity:.85}
+  .kartu-berita .badan{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .kartu-berita .meta{display:flex;gap:10px;align-items:center;font-size:.76rem;color:var(--abu-2);flex-wrap:wrap}
+  .kartu-berita .meta .chip{background:var(--biru-muda);color:var(--biru);padding:3px 9px;border-radius:999px;font-weight:700}
+  .kartu-berita h3{font-size:1.08rem;line-height:1.3}
+  .kartu-berita .cuplikan{color:var(--abu);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+  .kartu-berita .aksi-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .berita-kosong,.peng-kosong,.tugas-kosong,.galeri-kosong{grid-column:1/-1;text-align:center;padding:48px 24px;color:var(--abu-2);background:#fff;border:2px dashed var(--garis);border-radius:var(--r)}
+  .berita-kosong .ic,.peng-kosong .ic,.tugas-kosong .ic,.galeri-kosong .ic{font-size:2.6rem;margin-bottom:10px;display:block}
+
+  /* ====== PENGUMUMAN ====== */
+  .peng-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .kartu-peng{border-left:4px solid var(--emas)}
+  .kartu-peng.jenis-kedinasan{border-left-color:var(--biru-2)}
+  .kartu-peng.jenis-kelulusan{border-left-color:var(--hijau)}
+  .kartu-peng .jenis{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .kartu-peng.jenis-kedinasan .jenis{color:var(--biru-2)}
+  .kartu-peng.jenis-kelulusan .jenis{color:var(--hijau)}
+  .kartu-peng h3{font-size:1.05rem}
+  .kartu-peng .isi{color:var(--abu);font-size:.92rem;margin:8px 0 12px}
+  .kartu-peng .tgl{font-size:.76rem;color:var(--abu-2)}
+
+  /* ====== TUGAS KELAS ====== */
+  #tugas{background:var(--abu-bg)}
+  .tugas-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+  .tugas-tab{padding:9px 18px;border-radius:999px;background:#fff;border:2px solid var(--garis);font-weight:700;font-size:.9rem;color:var(--abu);transition:all .2s var(--trans)}
+  .tugas-tab:hover{border-color:var(--biru);color:var(--biru)}
+  .tugas-tab.aktif{background:linear-gradient(135deg,var(--biru),var(--biru-2));color:#fff;border-color:transparent}
+  .tugas-list{display:grid;gap:14px}
+  .kartu-tugas{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .kartu-tugas .ic{width:48px;height:48px;border-radius:12px;background:var(--biru-muda);color:var(--biru);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;font-weight:800}
+  .kartu-tugas .info{flex:1;min-width:200px}
+  .kartu-tugas h3{font-size:1.02rem;margin-bottom:2px}
+  .kartu-tugas .desc{font-size:.88rem;color:var(--abu)}
+  .kartu-tugas .dl{font-size:.78rem;color:var(--abu-2);margin-top:4px}
+
+  /* ====== PROFIL / GURU ====== */
+  .guru-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .kartu-guru{text-align:center;padding:clamp(20px,3vw,30px) 18px}
+  .avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--biru),var(--biru-2));box-shadow:0 8px 18px -6px rgba(37,99,235,.5);position:relative}
+  .kartu-guru:nth-child(3n+1) .avatar{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+  .kartu-guru:nth-child(3n+2) .avatar{background:linear-gradient(135deg,#059669,#10b981)}
+  .kartu-guru:nth-child(3n) .avatar{background:linear-gradient(135deg,#d97706,#f59e0b)}
+  .kartu-guru h3{font-size:1.02rem;color:var(--tinta);margin-bottom:3px}
+  .kartu-guru .jabatan{font-size:.82rem;color:var(--abu-2);font-weight:600}
+
+  /* ====== PROFIL SEKOLAH INFO ====== */
+  .profil-grid{grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,48px);align-items:start}
+  .profil-text p{margin-bottom:14px;color:var(--abu)}
+  .profil-text ul{margin:14px 0}
+  .profil-text ul li{padding:8px 0 8px 28px;position:relative;color:var(--abu)}
+  .profil-text ul li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--hijau);font-weight:800}
+  .info-box{background:linear-gradient(135deg,var(--biru),var(--biru-2));color:#fff;border-radius:var(--r-lg);padding:clamp(24px,3vw,34px);box-shadow:var(--bayang)}
+  .info-box h3{font-size:1.2rem;margin-bottom:18px;color:#fff}
+  .info-box .baris{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);align-items:flex-start}
+  .info-box .baris:last-child{border-bottom:none}
+  .info-box .baris .ic{font-size:1.2rem;flex-shrink:0;width:24px;text-align:center}
+  .info-box .baris .lbl{font-size:.76rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+  .info-box .baris .val{font-weight:600;font-size:.96rem}
+
+  /* ====== ADMINISTRASI / AGENDA / DOWNLOAD (kartu link) ====== */
+  .link-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .kartu-link{display:flex;flex-direction:column;gap:10px;cursor:pointer;text-decoration:none;color:inherit}
+  .kartu-link:hover{color:inherit}
+  .kartu-link .ic{font-size:2rem;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--biru-muda);color:var(--biru)}
+  .kartu-link.k-emas .ic{background:#fffbeb;color:var(--emas)}
+  .kartu-link.k-hijau .ic{background:#ecfdf5;color:var(--hijau)}
+  .kartu-link.k-ungu .ic{background:#f5f3ff;color:#7c3aed}
+  .kartu-link.k-merah .ic{background:#fef2f2;color:var(--merah)}
+
+  /* ====== GALERI ====== */
+  #galeri{background:var(--abu-bg)}
+  .galeri-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .kartu-galeri{padding:0;overflow:hidden}
+  .kartu-galeri .gb{aspect-ratio:4/3;background:linear-gradient(135deg,#1e3a8a,#2563eb);display:grid;place-items:center;color:#fff;font-size:2.4rem;overflow:hidden;position:relative}
+  .kartu-galeri .gb img{width:100%;height:100%;object-fit:cover}
+  .kartu-galeri .badan{padding:16px 18px}
+  .kartu-galeri h3{font-size:1rem;margin-bottom:4px}
+  .kartu-galeri .ket{font-size:.85rem;color:var(--abu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kartu-galeri .tgl{font-size:.74rem;color:var(--abu-2);margin-top:8px}
+
+  /* ====== LOKASI / KALENDER ====== */
+  .lokasi-grid{grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,32px)}
+  .peta-bingkai{border-radius:var(--r);overflow:hidden;box-shadow:var(--bayang);border:1px solid var(--garis);min-height:320px}
+  .peta-bingkai iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+  .kalender-bingkai{border-radius:var(--r);overflow:hidden;box-shadow:var(--bayang);border:1px solid var(--garis);min-height:320px;background:#fff}
+  .kalender-bingkai iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+  /* ====== PPDB ====== */
+  #ppdb{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;position:relative;overflow:hidden}
+  #ppdb::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(245,158,11,.25),transparent 50%)}
+  #ppdb .sec-head h2,#ppdb .sec-tag{color:#fff}
+  #ppdb .sec-tag{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25)}
+  #ppdb .sec-head p{color:rgba(255,255,255,.85)}
+  .ppdb-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));position:relative}
+  .ppdb-step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:24px;backdrop-filter:blur(10px)}
+  .ppdb-step .no{width:40px;height:40px;border-radius:50%;background:var(--emas);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px;font-size:1.1rem}
+  .ppdb-step h3{color:#fff;font-size:1.05rem;margin-bottom:6px}
+  .ppdb-step p{color:rgba(255,255,255,.85);font-size:.9rem}
+  .ppdb-cta{text-align:center;margin-top:36px;position:relative}
+
+  /* ====== FOOTER ====== */
+  footer{background:#0b1437;color:rgba(255,255,255,.78);padding:clamp(48px,6vw,72px) 0 24px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,4vw,48px);margin-bottom:36px}
+  .foot-brand{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+  .foot-brand .brand-text .b1{color:#fff}
+  .foot-brand .brand-text .b2{color:rgba(255,255,255,.6)}
+  footer h4{color:#fff;font-size:1.02rem;margin-bottom:14px;font-weight:700}
+  .foot-link{display:block;padding:6px 0;color:rgba(255,255,255,.7);font-size:.92rem;transition:color .2s,padding .2s}
+  .foot-link:hover{color:var(--emas-2);padding-left:6px}
+  .foot-kontak{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:.92rem}
+  .foot-kontak .ic{flex-shrink:0;color:var(--emas-2)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem}
+  .foot-bottom a{color:var(--emas-2)}
+
+  /* ====== MODAL (admin & login) ====== */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto}
+  .modal-overlay.aktif{display:flex;animation:fade .25s var(--trans)}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{background:#fff;border-radius:var(--r-lg);width:100%;max-width:680px;box-shadow:var(--bayang-lg);margin:auto 0;animation:naik .3s var(--trans)}
+  @keyframes naik{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--garis);position:sticky;top:0;background:#fff;border-radius:var(--r-lg) var(--r-lg) 0 0;z-index:1}
+  .modal-head h3{font-size:1.15rem;color:var(--biru);font-weight:800}
+  .modal-tutup{width:36px;height:36px;border-radius:10px;background:var(--abu-muda);display:grid;place-items:center;font-size:1.2rem;color:var(--abu);transition:all .2s var(--trans)}
+  .modal-tutup:hover{background:var(--merah);color:#fff;transform:rotate(90deg)}
+  .modal-body{padding:24px;max-height:calc(100vh - 200px);overflow-y:auto}
+  .modal-body.login-body{max-width:380px;margin:0 auto;text-align:center}
+  .modal-foot{padding:16px 24px;border-top:1px solid var(--garis);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+  /* ====== FORM ====== */
+  .form-group{margin-bottom:16px;text-align:left}
+  .form-group label{display:block;font-weight:600;font-size:.88rem;color:var(--tinta);margin-bottom:6px}
+  .form-group label .req{color:var(--merah)}
+  input,select,textarea{width:100%;padding:11px 14px;border:2px solid var(--garis);border-radius:10px;font-family:inherit;font-size:.95rem;color:var(--tinta);background:#fff;transition:border-color .2s var(--trans)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--biru-2)}
+  textarea{resize:vertical;min-height:90px}
+  .file-zone{border:2px dashed var(--garis);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:all .2s var(--trans);background:var(--abu-bg)}
+  .file-zone:hover{border-color:var(--biru-2);background:var(--biru-muda)}
+  .file-zone.drag{border-color:var(--hijau);background:#ecfdf5}
+  .file-zone .ic{font-size:2rem;margin-bottom:8px;display:block}
+  .file-zone .t{font-weight:700;color:var(--biru);font-size:.95rem}
+  .file-zone .s{font-size:.8rem;color:var(--abu-2);margin-top:4px}
+  .file-pratinjau{margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--garis);display:none}
+  .file-pratinjau img{width:100%;max-height:200px;object-fit:cover}
+  .file-pratinjau.ada{display:block}
+
+  /* ====== ADMIN PANEL ====== */
+  .admin-tabs{display:flex;gap:4px;background:var(--abu-muda);padding:5px;border-radius:12px;margin-bottom:20px;flex-wrap:wrap}
+  .admin-tab{flex:1;min-width:90px;padding:9px 8px;border-radius:8px;font-weight:700;font-size:.86rem;color:var(--abu);text-align:center;transition:all .2s var(--trans)}
+  .admin-tab:hover{color:var(--biru)}
+  .admin-tab.aktif{background:#fff;color:var(--biru);box-shadow:0 2px 6px rgba(15,23,42,.08)}
+  .admin-pane{display:none}
+  .admin-pane.aktif{display:block;animation:fade .25s var(--trans)}
+  .admin-info{background:var(--biru-muda);border-left:4px solid var(--biru);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.86rem;color:var(--biru)}
+  .admin-list{display:grid;gap:10px;margin-top:14px;max-height:320px;overflow-y:auto}
+  .admin-item{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--abu-bg);border-radius:10px;border:1px solid var(--garis)}
+  .admin-item .thumb{width:48px;height:48px;border-radius:8px;background:var(--biru-muda);display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+  .admin-item .thumb img{width:100%;height:100%;object-fit:cover}
+  .admin-item .info{flex:1;min-width:0}
+  .admin-item .info b{display:block;font-size:.9rem;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-item .info small{color:var(--abu-2);font-size:.76rem}
+
+  /* ====== TOAST ====== */
+  .toast-wrap{position:fixed;top:84px;right:20px;z-index:300;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+  .toast{background:var(--tinta);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--bayang-lg);font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:10px;animation:toastIn .3s var(--trans);max-width:340px}
+  .toast.sukses{background:var(--hijau)}
+  .toast.error{background:var(--merah)}
+  .toast.info{background:var(--biru-2)}
+  @keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+  /* ====== LIGHTBOX ====== */
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:250;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox.aktif{display:flex;animation:fade .25s var(--trans)}
+  .lightbox img{max-width:92%;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lightbox .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font-size:.92rem;padding:0 24px}
+
+  /* ====== ANIMASI SCROLL ====== */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--trans),transform .7s var(--trans)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ====== RESPONSIF ====== */
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr;text-align:center}
+    .hero-cta,.hero-stat{justify-content:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-kartu{max-width:420px;margin:0 auto}
+    .profil-grid,.lokasi-grid,.foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .menu{position:fixed;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px 24px;gap:2px;box-shadow:0 12px 24px rgba(15,23,42,.1);transform:translateY(-130%);transition:transform .35s var(--trans);max-height:calc(100vh - 70px);overflow-y:auto;border-top:1px solid var(--garis)}
+    .menu.aktif{transform:translateY(0)}
+    .menu a{padding:13px 14px;border-radius:10px}
+    .menu a:hover,.menu a.aktif{background:var(--biru-muda)}
+    .hamburger{display:flex}
+    .btn-kelola span.t{display:none}
+    .btn-kelola{padding:9px 12px}
+    .nav-aksi{gap:6px}
+    .brand-text .b2{display:none}
+  }
+  @media (max-width:420px){
+    .hero-stat{gap:18px}
+    .hero-cta .btn{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#beranda" class="brand" aria-label="Beranda SDN 1 Tinggarjaya">
+      <span class="brand-logo">📚</span>
+      <span class="brand-text">
+        <span class="b1">SDN 1 Tinggarjaya</span>
+        <span class="b2">Website Sekolah</span>
+      </span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Navigasi utama">
+      <a href="#beranda" class="aktif">Beranda</a>
+      <a href="#berita">Berita</a>
+      <a href="#pengumuman">Pengumuman</a>
+      <a href="#tugas">Tugas Kelas</a>
+      <a href="#profil">Profil</a>
+      <a href="#guru">Guru &amp; Staf</a>
+      <a href="#administrasi">Administrasi</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#ppdb">PPDB</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="nav-aksi">
+      <button class="btn-kelola" id="btnKelola" aria-label="Buka panel kelola">
+        <span>⚙️</span><span class="t">Kelola</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+  <span class="hero-bola b1"></span>
+  <span class="hero-bola b2"></span>
+  <span class="hero-bola b3"></span>
+  <div class="wrap hero-in">
+    <div class="hero-text reveal">
+      <span class="hero-tag"><span class="titik"></span> Tahun Ajaran 2025/2026</span>
+      <h1>Selamat Datang di <span>SDN 1 Tinggarjaya</span></h1>
+      <p class="lead">Sekolah Dasar Negeri 1 Tinggarjaya — wadah belajar yang menyenangkan, kreatif, dan berakhlak. Website ini memudahkan guru, siswa, dan wali untuk mengikuti kegiatan sekolah terkini.</p>
+      <div class="hero-cta">
+        <a href="#berita" class="btn btn-emas">📰 Lihat Berita Terbaru</a>
+        <a href="#ppdb" class="btn btn-ghost" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)">📝 Info PPDB</a>
+      </div>
+      <div class="hero-stat">
+        <div class="st"><b>9</b><span>Guru &amp; Staf</span></div>
+        <div class="st"><b>6</b><span>Rombongan Belajar</span></div>
+        <div class="st"><b>Akreditasi A</b><span>Kualitas Terjamin</span></div>
+      </div>
+    </div>
+    <div class="hero-kartu reveal">
+      <div class="kk"><span class="ic">📣</span><div><b>Pengumuman Terbaru</b><small>Kedinasan &amp; kelulusan</small></div></div>
+      <div class="kk"><span class="ic">🎒</span><div><b>Tugas Kelas 1–6</b><small>Mudah diakses siswa</small></div></div>
+      <div class="kk"><span class="ic">📸</span><div><b>Dokumentasi Kegiatan</b><small>MAPSI, FLSSN, O2SN</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BERITA TERBARU ============ -->
+<section id="berita">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Update Terkini</span>
+      <h2>Berita Terbaru</h2>
+      <p>Kabar dan kegiatan terbaru dari SDN 1 Tinggarjaya. Guru dapat menambahkan berita baru lewat tombol <b>Kelola</b> di pojok kanan atas.</p>
+    </div>
+    <div class="grid berita-grid" id="beritaGrid"><!-- diisi JS --></div>
+  </div>
+</section>
+
+<!-- ============ PENGUMUMAN ============ -->
+<section id="pengumuman">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Pemberitahuan</span>
+      <h2>Pengumuman</h2>
+      <p>Informasi resmi sekolah: kedinasan, kelulusan, dan pengumuman penting lainnya.</p>
+    </div>
+    <div class="grid peng-grid" id="pengGrid"><!-- diisi JS --></div>
+  </div>
+</section>
+
+<!-- ============ TUGAS KELAS ============ -->
+<section id="tugas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Belajar dari Rumah</span>
+      <h2>Tugas Kelas</h2>
+      <p>Pilih kelas untuk melihat tugas dan materi terbaru. Guru dapat mengunggah tugas baru lewat panel <b>Kelola</b>.</p>
+    </div>
+    <div class="tugas-tabs" id="tugasTabs"><!-- diisi JS --></div>
+    <div class="tugas-list" id="tugasList"><!-- diisi JS --></div>
+  </div>
+</section>
+
+<!-- ============ PROFIL SEKOLAH ============ -->
+<section id="profil">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Tentang Kami</span>
+      <h2>Profil Sekolah</h2>
+      <p>Mengenal lebih dekat SDN 1 Tinggarjaya — visi, misi, dan identitas sekolah.</p>
+    </div>
+    <div class="profil-grid">
+      <div class="profil-text reveal">
+        <p>SDN 1 Tinggarjaya merupakan Sekolah Dasar Negeri yang berlokasi di Tinggarjaya dan menjadi bagian dari layanan pendidikan dasar di lingkungan Belajar.id. Sekolah ini melayani peserta didik dari kelas 1 sampai kelas 6 dengan semangat Merdeka Belajar.</p>
+        <p>Berlandaskan pandangan Ki Hajar Dewantara — <i>ing ngarso sung tulodo, ing madyo mangun karso, tut wuri handayani</i> — guru-guru SDN 1 Tinggarjaya berperan sebagai teladan, pemberi semangat, dan pendukung yang memerdekakan siswa untuk bertumbuh sesuai potensinya.</p>
+        <h4 style="color:var(--biru);margin:18px 0 8px;font-size:1.05rem">Visi &amp; Misi</h4>
+        <ul>
+          <li>Mewujudkan peserta didik yang beriman, berakhlak mulia, dan mandiri.</li>
+          <li>Mengembangkan pembelajaran aktif, kreatif, dan menyenangkan.</li>
+          <li>Membangun budaya literasi, numerasi, dan profil pelajar Pancasila.</li>
+          <li>Menjalin kemitraan erat dengan wali murid dan masyarakat.</li>
+        </ul>
+        <h4 style="color:var(--biru);margin:18px 0 8px;font-size:1.05rem">Program Unggulan</h4>
+        <ul>
+          <li>P5 — Projek Penguatan Profil Pelajar Pancasila.</li>
+          <li>PMM — Platform Merdeka Mengajar &amp; Aksi Nyata.</li>
+          <li>Kegiatan keagamaan, sains, seni, dan olahraga (MAPSI, FLSSN, O2SN, FTBI).</li>
+        </ul>
+      </div>
+      <aside class="info-box reveal">
+        <h3>📋 Identitas Sekolah</h3>
+        <div class="baris"><span class="ic">🏫</span><div><div class="lbl">Nama</div><div class="val">SDN 1 Tinggarjaya</div></div></div>
+        <div class="baris"><span class="ic">📍</span><div><div class="lbl">Lokasi</div><div class="val">Tinggarjaya</div></div></div>
+        <div class="baris"><span class="ic">📞</span><div><div class="lbl">Telepon</div><div class="val">0281 6848574</div></div></div>
+        <div class="baris"><span class="ic">👥</span><div><div class="lbl">Guru &amp; Staf</div><div class="val">9 orang</div></div></div>
+        <div class="baris"><span class="ic">🎓</span><div><div class="lbl">Rombel</div><div class="val">Kelas 1 – 6</div></div></div>
+        <div class="baris"><span class="ic">📅</span><div><div class="lbl">Tahun Ajaran</div><div class="val">2025 / 2026</div></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GURU & STAF ============ -->
+<section id="guru" style="background:var(--abu-bg)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Tim Pendidik</span>
+      <h2>Guru &amp; Staf</h2>
+      <p>Berikut para pendidik dan tenaga kependidikan yang mendedikasikan diri untuk peserta didik SDN 1 Tinggarjaya.</p>
+    </div>
+    <div class="grid guru-grid" id="guruGrid"><!-- diisi JS --></div>
+  </div>
+</section>
+
+<!-- ============ ADMINISTRASI ============ -->
+<section id="administrasi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Dokumen &amp; Kegiatan</span>
+      <h2>Administrasi</h2>
+      <p>Akses cepat ke dokumen administrasi sekolah dan kegiatan pendukung pembelajaran.</p>
+    </div>
+    <div class="grid link-grid">
+      <a class="kartu kartu-link k-emas reveal" href="#galeri" data-jenis="PMM">
+        <span class="ic">📊</span>
+        <h3>PMM</h3>
+        <p>Platform Merdeka Mengajar &amp; Aksi Nyata guru.</p>
+        <span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link k-hijau reveal" href="#galeri" data-jenis="P5">
+        <span class="ic">🌟</span>
+        <h3>P5</h3>
+        <p>Projek Penguatan Profil Pelajar Pancasila.</p>
+        <span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link reveal" href="#galeri" data-jenis="MODUL AJAR">
+        <span class="ic">📖</span>
+        <h3>Modul Ajar</h3>
+        <p>Modul ajar guru untuk setiap fase pembelajaran.</p>
+        <span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link k-ungu reveal" href="#galeri" data-jenis="ADMINISTRASI KELAS">
+        <span class="ic">🗂️</span>
+        <h3>Administrasi Kelas</h3>
+        <p>Dokumen administrasi kelas 1 sampai 6.</p>
+        <span class="link-more">Lihat dokumentasi →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANBK ============ -->
+<section id="anbk" style="background:var(--abu-bg)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Asesmen Nasional</span>
+      <h2>ANBK</h2>
+      <p>Asesmen Nasional Berbasis Komputer — informasi dan kesiapan sekolah dalam pelaksanaan ANBK.</p>
+    </div>
+    <div class="profil-grid">
+      <div class="profil-text reveal">
+        <p>ANBK (Asesmen Nasional Berbasis Komputer) merupakan program Kementerian Pendidikan untuk memetakan mutu pendidikan. SDN 1 Tinggarjaya rutin mengikuti ANBK dengan kesiapan sarana komputer dan jaringan yang memadai.</p>
+        <p>Asesmen ini tidak menentukan kelulusan individu, melainkan memberikan gambaran kualitas sekolah dan kompetensi literasi, numerasi, serta karakter peserta didik.</p>
+        <ul>
+          <li>Persiapan perangkat komputer &amp; jaringan internet stabil.</li>
+          <li>Sosialisasi kepada siswa kelas target asesmen.</li>
+          <li>Pendampingan teknis dari operator sekolah.</li>
+        </ul>
+      </div>
+      <aside class="info-box reveal" style="background:linear-gradient(135deg,#059669,#10b981)">
+        <h3>💻 Kesiapan ANBK</h3>
+        <div class="baris"><span class="ic">🖥️</span><div><div class="lbl">Sarana</div><div class="val">Lab Komputer Sekolah</div></div></div>
+        <div class="baris"><span class="ic">📶</span><div><div class="lbl">Jaringan</div><div class="val">Internet Stabil</div></div></div>
+        <div class="baris"><span class="ic">👩‍🏫</span><div><div class="lbl">Pendamping</div><div class="val">Operator &amp; Guru</div></div></div>
+        <div class="baris"><span class="ic">✅</span><div><div class="lbl">Status</div><div class="val">Siap Pelaksanaan</div></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENDA KEGIATAN ============ -->
+<section id="agenda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Kalender Kegiatan</span>
+      <h2>Agenda Kegiatan</h2>
+      <p>Beragam lomba dan kegiatan siswa yang diikuti SDN 1 Tinggarjaya sepanjang tahun ajaran.</p>
+    </div>
+    <div class="grid link-grid">
+      <a class="kartu kartu-link k-merah reveal" href="#galeri" data-jenis="MAPSI">
+        <span class="ic">🏅</span><h3>MAPSI</h3><p>Lomba Mapel, Sains, dan Islam.</p><span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link k-emas reveal" href="#galeri" data-jenis="FLSSN">
+        <span class="ic">🎨</span><h3>FLSSN</h3><p>Festival Lomba Seni Siswa Nasional.</p><span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link k-hijau reveal" href="#galeri" data-jenis="FL2N">
+        <span class="ic">🌱</span><h3>FL2N</h3><p>Festival dan Lomba Lingkungan Hidup Nasional.</p><span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link reveal" href="#galeri" data-jenis="O2SN">
+        <span class="ic">⚽</span><h3>O2SN</h3><p>Olimpiade Olahraga Siswa Nasional.</p><span class="link-more">Lihat dokumentasi →</span>
+      </a>
+      <a class="kartu kartu-link k-ungu reveal" href="#galeri" data-jenis="FTBI">
+        <span class="ic">🗣️</span><h3>FTBI</h3><p>Festival Tunas Bahasa Ibu.</p><span class="link-more">Lihat dokumentasi →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERI / DOKUMENTASI ============ -->
+<section id="galeri">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Dokumentasi</span>
+      <h2>Galeri Kegiatan</h2>
+      <p>Dokumentasi foto kegiatan sekolah — MAPSI, FLSSN, O2SN, KOMBEL, KBM, dan Outing Class. Klik gambar untuk memperbesar.</p>
+    </div>
+    <div class="grid galeri-grid" id="galeriGrid"><!-- diisi JS --></div>
+  </div>
+</section>
+
+<!-- ============ PPDB ============ -->
+<section id="ppdb">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Penerimaan Siswa Baru</span>
+      <h2>PPDB 2026</h2>
+      <p>Penerimaan Peserta Didik Baru — informasi alur pendaftaran dan dokumen yang perlu disiapkan wali murid.</p>
+    </div>
+    <div class="grid ppdb-grid">
+      <div class="ppdb-step reveal"><div class="no">1</div><h3>Siapkan Dokumen</h3><p>Kartu Keluarga, Akta Kelahiran, dan dokumen pendukung lainnya.</p></div>
+      <div class="ppdb-step reveal"><div class="no">2</div><h3>Pendaftaran Online</h3><p>Daftar melalui sistem PPDB daring sesuai jadwal yang diumumkan.</p></div>
+      <div class="ppdb-step reveal"><div class="no">3</div><h3>Verifikasi</h3><p>Lakukan verifikasi berkas di sekolah sesuai jadwal yang ditentukan.</p></div>
+      <div class="ppdb-step reveal"><div class="no">4</div><h3>Pengumuman</h3><p>Hasil pengumuman dapat dilihat pada sistem PPDB dan papan pengumuman sekolah.</p></div>
+    </div>
+    <div class="ppdb-cta reveal">
+      <a href="#kontak" class="btn btn-emas">📞 Hubungi Sekolah untuk Info PPDB</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAK / LOKASI / KALENDER ============ -->
+<section id="kontak">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Hubungi Kami</span>
+      <h2>Lokasi &amp; Kalender</h2>
+      <p>Temukan lokasi sekolah dan kalender kegiatan resmi SDN 1 Tinggarjaya.</p>
+    </div>
+    <div class="grid lokasi-grid">
+      <div class="peta-bingkai reveal">
+        <iframe title="Peta Lokasi SDN 1 Tinggarjaya" src="https://www.openstreetmap.org/export/embed.html?bbox=109.0%2C-7.4%2C109.5%2C-7.0&amp;layer=mapnik" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="kalender-bingkai reveal">
+        <iframe title="Kalender Kegiatan SDN 1 Tinggarjaya" src="https://www.google.com/calendar/embed?showTitle=0&amp;showNav=0&amp;showDate=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0&amp;mode=AGENDA&amp;height=400&amp;wkst=2&amp;bgcolor=%23ffffff&amp;src=c_504f464d8734f916c4808c865e60dccd2df08739deb2cda53ba3d0c0339cb12b%40group.calendar.google.com&amp;color=%231e3a8a&amp;ctz=Asia%2FJakarta" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="download">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-logo">📚</span>
+          <span class="brand-text"><span class="b1">SDN 1 Tinggarjaya</span><span class="b2">Website Resmi Sekolah</span></span>
+        </div>
+        <p style="font-size:.92rem;max-width:340px">Website resmi SDN 1 Tinggarjaya tahun ajaran 2025/2026, dikelola oleh Tim Jaya 1. Menyediakan berita, pengumuman, tugas kelas, dan dokumentasi kegiatan sekolah.</p>
+      </div>
+      <div>
+        <h4>Tautan Cepat</h4>
+        <a class="foot-link" href="#berita">Berita Terbaru</a>
+        <a class="foot-link" href="#pengumuman">Pengumuman</a>
+        <a class="foot-link" href="#tugas">Tugas Kelas</a>
+        <a class="foot-link" href="#guru">Guru &amp; Staf</a>
+        <a class="foot-link" href="#galeri">Galeri Kegiatan</a>
+        <a class="foot-link" href="#ppdb">PPDB 2026</a>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <div class="foot-kontak"><span class="ic">📞</span><span>0281 6848574</span></div>
+        <div class="foot-kontak"><span class="ic">📍</span><span>Tinggarjaya</span></div>
+        <div class="foot-kontak"><span class="ic">🗓️</span><span>Tahun Ajaran 2025/2026</span></div>
+        <div class="foot-kontak"><span class="ic">👨‍🏫</span><span>Oleh: Tim Jaya 1</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SDN 1 Tinggarjaya — Tim Jaya 1. Hak cipta dilindungi.</span>
+      <span>Dibuat ulang dengan ❤️ untuk kemudahan guru sekolah.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightboxImg" src="" alt="">
+  <div class="cap" id="lightboxCap"></div>
+</div>
+
+<!-- ============ TOAST WRAP ============ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ============ MODAL ADMIN ============ -->
+<div class="modal-overlay" id="modalAdmin">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalJudul">Panel Kelola</h3>
+      <button class="modal-tutup" id="modalTutup" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"><!-- diisi JS --></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     DATA AWAL (guru tetap dari situs lama; postingan dari localStorage)
+  ============================================================ */
+  var GURU = [
+    {nama:"Lilis Ayunintiyas", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Chanifatun Sangadah", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Suharno, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Juliatun Latifat, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Aprilia Ningsih, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Yusriati, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Ika Prabandari, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Marwanto Ari Sujatmiko, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"},
+    {nama:"Ari Yetno Utami, S.Pd.", jabatan:"Guru SDN 1 Tinggarjaya"}
+  ];
+
+  var KELAS = ["Kelas 1","Kelas 2","Kelas 3","Kelas 4","Kelas 5","Kelas 6"];
+
+  // Penyimpanan
+  var KEY_DATA = "sdn1_tinggarjaya_data_v1";
+  var KEY_PWD = "sdn1_tinggarjaya_pwd_v1";
+  var PWD_DEFAULT = "tinggarjaya2025";
+
+  // Ikon emoji per kategori galeri (agar tetap ramah tanpa gambar nyata)
+  var IKON_KAT = {
+    "MAPSI":"🏅","FLSSN":"🎨","FL2N":"🌱","O2SN":"⚽","FTBI":"🗣️",
+    "KOMBEL/WORKSHOP GURU":"🤝","KEGIATAN KBM":"📖","OUTING CLASS":"🌳",
+    "PMM":"📊","P5":"🌟","MODUL AJAR":"📚","ADMINISTRASI KELAS":"🗂️","LAINNYA":"📷"
+  };
+
+  function dataAwal(){
+    return {
+      berita:[
+        {id:id(),judul:"Info Grafis Merdeka Belajar",isi:"Merdeka Belajar adalah semangat untuk memerdekakan peserta didik agar dapat menemukan bakat dan minatnya. SDN 1 Tinggarjaya turut mengimplementasikan nilai-nilai Merdeka Belajar dalam setiap kegiatan pembelajaran.",gambar:"",kategori:"Merdeka Belajar",tanggal:"2025-11-20",penulis:"Tim Jaya 1"},
+        {id:id(),judul:"Pandangan Ki Hajar Dewantara tentang Pendidikan",isi:"Ki Hajar Dewantara mengajarkan tiga semboyan: ing ngarso sung tulodo, ing madyo mangun karso, tut wuri handayani. Semangat ini menjadi pedoman para guru SDN 1 Tinggarjaya dalam mendidik peserta didik.",gambar:"",kategori:"Profesi Guru",tanggal:"2025-11-15",penulis:"Tim Jaya 1"}
+      ],
+      pengumuman:[
+        {id:id(),judul:"Libur Kedinasan Semester Ganjil",isi:"Diberitahukan kepada seluruh wali murid bahwa kegiatan kedinasan akan dilaksanakan sesuai jadwal yang telah ditetapkan. Mohon perhatikan pengumuman resmi dari sekolah.",jenis:"kedinasan",tanggal:"2025-12-01"},
+        {id:id(),judul:"Informasi Kelulusan Kelas 6",isi:"Pengumuman kelulusan kelas 6 akan disampaikan melalui papan pengumuman sekolah dan website resmi. Pastikan seluruh syarat administrasi telah dipenuhi.",jenis:"kelulusan",tanggal:"2026-06-10"}
+      ],
+      tugas:{
+        "Kelas 1":[{id:id(),judul:"Mewarnai Gambar Buah",desc:"Warnai gambar buah yang telah dibagikan menggunakan pensil warna.",mapel:"Tematik",tanggal:"2025-12-01"}],
+        "Kelas 2":[{id:id(),judul:"Menulis Huruf Lengkap",desc:"Tulis huruf A sampai Z dengan rapi di buku tulis.",mapel:"Bahasa Indonesia",tanggal:"2025-12-01"}],
+        "Kelas 3":[{id:id(),judul:"Penjumlahan Bilangan",desc:"Kerjakan latihan penjumlahan pada halaman 25 buku matematika.",mapel:"Matematika",tanggal:"2025-12-01"}],
+        "Kelas 4":[{id:id(),judul:"Tugas IPA - Energi",desc:"Cari contoh sumber energi di sekitar rumah dan jelaskan fungsinya.",mapel:"IPA",tanggal:"2025-12-01"}],
+        "Kelas 5":[{id:id(),judul:"Ringkasan Sejarah",desc:"Buat ringkasan singkat tentang kerajaan Hindu-Buddha di Indonesia.",mapel:"IPS",tanggal:"2025-12-01"}],
+        "Kelas 6":[{id:id(),judul:"Persiapan Ujian",desc:"Pelajari materi persiapan ujian dan kerjakan latihan soal yang diberikan.",mapel:"Persiapan",tanggal:"2025-12-01"}]
+      },
+      galeri:[
+        {id:id(),judul:"Kegiatan KBM di Kelas",ket:"Pembelajaran aktif di ruang kelas bersama guru.",kategori:"KEGIATAN KBM",gambar:"",tanggal:"2025-11-10"},
+        {id:id(),judul:"Workshop Guru (KOMBEL)",ket:"Komunitas Belajar guru berbagi praktik baik pengajaran.",kategori:"KOMBEL/WORKSHOP GURU",gambar:"",tanggal:"2025-11-05"},
+        {id:id(),judul:"Outing Class",ket:"Belajar di luar kelas untuk memperkaya pengalaman siswa.",kategori:"OUTING CLASS",gambar:"",tanggal:"2025-10-28"}
+      ]
+    };
+  }
+
+  function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+
+  /* ============================================================
+     UTIL: simpan / muat / sanitize
+  ============================================================ */
+  function muat(){
+    try{
+      var raw = localStorage.getItem(KEY_DATA);
+      if(!raw){var d=dataAwal();simpan(d);return d}
+      var p = JSON.parse(raw);
+      // jaga kelengkapan struktur
+      if(!p.berita)p.berita=[];
+      if(!p.pengumuman)p.pengumuman=[];
+      if(!p.tugas)p.tugas={};
+      if(!p.galeri)p.galeri=[];
+      KELAS.forEach(function(k){if(!p.tugas[k])p.tugas[k]=[]});
+      return p;
+    }catch(e){var d=dataAwal();simpan(d);return d}
+  }
+  function simpan(d){try{localStorage.setItem(KEY_DATA,JSON.stringify(d))}catch(e){toast("Gagal menyimpan: penyimpanan penuh","error")}}
+
+  // Escape HTML untuk mencegah injeksi script (keamanan input)
+  function esc(s){
+    if(s==null)return "";
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function cuplikan(teks,n){
+    n=n||140;
+    var t=String(teks||"").replace(/\s+/g," ").trim();
+    return t.length>n?t.slice(0,n)+"…":t;
+  }
+  function tglIndo(s){
+    if(!s)return "";
+    var b=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    var p=String(s).split("-");
+    if(p.length<3)return s;
+    return p[2]+" "+b[(parseInt(p[1],10)-1)]+" "+p[0];
+  }
+  function hariIni(){
+    var d=new Date(),m=(d.getMonth()+1),da=d.getDate();
+    return d.getFullYear()+"-"+(m<10?"0"+m:m)+"-"+(da<10?"0"+da:da);
+  }
+
+  /* ============================================================
+     TOAST
+  ============================================================ */
+  function toast(pesan,jenis){
+    var t=document.createElement("div");
+    t.className="toast "+(jenis||"info");
+    t.innerHTML='<span>'+(jenis==="sukses"?"✅":jenis==="error"?"⚠️":"ℹ️")+'</span><span>'+esc(pesan)+'</span>';
+    document.getElementById("toastWrap").appendChild(t);
+    setTimeout(function(){t.style.opacity="0";t.style.transform="translateX(40px)";setTimeout(function(){t.remove()},300)},3200);
+  }
+
+  /* ============================================================
+     RENDER: GURU & STAF
+  ============================================================ */
+  function renderGuru(){
+    var g=document.getElementById("guruGrid");
+    g.innerHTML=GURU.map(function(gu){
+      var inis=gu.nama.split(" ").slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase();
+      return '<div class="kartu kartu-guru reveal">'+
+        '<div class="avatar">'+esc(inis)+'</div>'+
+        '<h3>'+esc(gu.nama)+'</h3>'+
+        '<div class="jabatan">'+esc(gu.jabatan)+'</div>'+
+        '</div>';
+    }).join("");
+    observeReveal(g);
+  }
+
+  /* ============================================================
+     RENDER: BERITA
+  ============================================================ */
+  function renderBerita(){
+    var data=muat();
+    var g=document.getElementById("beritaGrid");
+    if(!data.berita.length){
+      g.innerHTML='<div class="berita-kosong"><span class="ic">📭</span>Belum ada berita. Klik tombol <b>Kelola</b> untuk menambahkan berita pertama.</div>';return;
+    }
+    var urut=data.berita.slice().sort(function(a,b){return (b.tanggal||"").localeCompare(a.tanggal||"")});
+    g.innerHTML=urut.map(function(b){
+      var gb=b.gambar?'<img src="'+esc(b.gambar)+'" alt="'+esc(b.judul)+'">':'<span class="ph">📰</span>';
+      return '<article class="kartu kartu-berita reveal">'+
+        '<div class="gb">'+gb+'</div>'+
+        '<div class="badan">'+
+          '<div class="meta"><span class="chip">'+esc(b.kategori||"Umum")+'</span><span>📅 '+tglIndo(b.tanggal)+'</span><span>✍️ '+esc(b.penulis||"Admin")+'</span></div>'+
+          '<h3>'+esc(b.judul)+'</h3>'+
+          '<p class="cuplikan">'+esc(cuplikan(b.isi))+'</p>'+
+          '<div class="aksi-row"><a class="link-more" data-read="'+b.id+'">Baca selengkapnya →</a></div>'+
+        '</div></article>';
+    }).join("");
+    // pasang event baca
+    g.querySelectorAll("[data-read]").forEach(function(el){
+      el.addEventListener("click",function(){
+        var bid=el.getAttribute("data-read");
+        var ber=data.berita.filter(function(x){return x.id===bid})[0];
+        if(ber)bacaBerita(ber);
+      });
+    });
+    observeReveal(g);
+  }
+
+  function bacaBerita(b){
+    var body='<div style="text-align:left">'+
+      '<div style="font-size:.82rem;color:var(--abu-2);margin-bottom:8px"><span class="chip" style="background:var(--biru-muda);color:var(--biru);padding:3px 10px;border-radius:999px;font-weight:700">'+esc(b.kategori||"Umum")+'</span> • 📅 '+tglIndo(b.tanggal)+' • ✍️ '+esc(b.penulis||"Admin")+'</div>'+
+      '<h2 style="color:var(--biru);margin-bottom:14px;font-size:1.4rem;line-height:1.3">'+esc(b.judul)+'</h2>'+
+      (b.gambar?'<div style="border-radius:12px;overflow:hidden;margin-bottom:16px"><img src="'+esc(b.gambar)+'" alt="'+esc(b.judul)+'" style="width:100%;max-height:340px;object-fit:cover"></div>':'')+
+      '<div style="color:var(--abu);white-space:pre-wrap;line-height:1.7">'+esc(b.isi)+'</div>'+
+      '</div>';
+    bukaModal("Berita Lengkap",body,"");
+  }
+
+  /* ============================================================
+     RENDER: PENGUMUMAN
+  ============================================================ */
+  function renderPeng(){
+    var data=muat();
+    var g=document.getElementById("pengGrid");
+    if(!data.pengumuman.length){
+      g.innerHTML='<div class="peng-kosong"><span class="ic">🔔</span>Belum ada pengumuman. Klik tombol <b>Kelola</b> untuk menambahkan pengumuman.</div>';return;
+    }
+    var urut=data.pengumuman.slice().sort(function(a,b){return (b.tanggal||"").localeCompare(a.tanggal||"")});
+    g.innerHTML=urut.map(function(p){
+      var j=(p.jenis||"kedinasan").toLowerCase();
+      var label=j==="kelulusan"?"Kelulusan":"Kedinasan";
+      return '<div class="kartu kartu-peng jenis-'+j+' reveal">'+
+        '<div class="jenis">'+esc(label)+'</div>'+
+        '<h3>'+esc(p.judul)+'</h3>'+
+        '<p class="isi">'+esc(cuplikan(p.isi,180))+'</p>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center">'+
+          '<span class="tgl">📅 '+tglIndo(p.tanggal)+'</span>'+
+          '<a class="link-more" data-peng="'+p.id+'">Selengkapnya →</a>'+
+        '</div></div>';
+    }).join("");
+    g.querySelectorAll("[data-peng]").forEach(function(el){
+      el.addEventListener("click",function(){
+        var pid=el.getAttribute("data-peng");
+        var p=data.pengumuman.filter(function(x){return x.id===pid})[0];
+        if(p){
+          var j=p.jenis==="kelulusan"?"Kelulusan":"Kedinasan";
+          bukaModal("Pengumuman — "+j,
+            '<div style="text-align:left"><div style="font-size:.82rem;color:var(--abu-2);margin-bottom:8px">📅 '+tglIndo(p.tanggal)+'</div>'+
+            '<h2 style="color:var(--biru);margin-bottom:14px;font-size:1.4rem;line-height:1.3">'+esc(p.judul)+'</h2>'+
+            '<div style="color:var(--abu);white-space:pre-wrap;line-height:1.7">'+esc(p.isi)+'</div></div>',"");
+        }
+      });
+    });
+    observeReveal(g);
+  }
+
+  /* ============================================================
+     RENDER: TUGAS KELAS
+  ============================================================ */
+  var kelasAktif="Kelas 1";
+  function renderTugas(){
+    var data=muat();
+    var tabs=document.getElementById("tugasTabs");
+    tabs.innerHTML=KELAS.map(function(k){
+      return '<button class="tugas-tab'+(k===kelasAktif?" aktif":"")+'" data-k="'+k+'">'+k+'</button>';
+    }).join("");
+    tabs.querySelectorAll(".tugas-tab").forEach(function(b){
+      b.addEventListener("click",function(){kelasAktif=b.getAttribute("data-k");renderTugas()});
+    });
+    var list=document.getElementById("tugasList");
+    var items=data.tugas[kelasAktif]||[];
+    if(!items.length){
+      list.innerHTML='<div class="tugas-kosong"><span class="ic">📝</span>Belum ada tugas untuk '+kelasAktif+'. Guru dapat menambahkan tugas lewat panel <b>Kelola</b>.</div>';return;
+    }
+    var urut=items.slice().sort(function(a,b){return (b.tanggal||"").localeCompare(a.tanggal||"")});
+    list.innerHTML=urut.map(function(t){
+      return '<div class="kartu kartu-tugas reveal">'+
+        '<div class="ic">'+esc((t.mapel||"T").charAt(0).toUpperCase())+'</div>'+
+        '<div class="info"><h3>'+esc(t.judul)+'</h3><div class="desc">'+esc(cuplikan(t.desc,120))+'</div>'+
+        '<div class="dl">📘 '+esc(t.mapel||"Umum")+' • 📅 '+tglIndo(t.tanggal)+'</div></div>'+
+        '</div>';
+    }).join("");
+    observeReveal(list);
+  }
+
+  /* ============================================================
+     RENDER: GALERI
+  ============================================================ */
+  function renderGaleri(filter){
+    var data=muat();
+    var g=document.getElementById("galeriGrid");
+    var items=data.galeri;
+    if(filter&&filter!=="ALL")items=items.filter(function(x){return x.kategori===filter});
+    if(!items.length){
+      g.innerHTML='<div class="galeri-kosong"><span class="ic">🖼️</span>Belum ada dokumentasi'+(filter?' untuk '+esc(filter):"")+'. Klik <b>Kelola</b> untuk menambahkan foto kegiatan.</div>';return;
+    }
+    var urut=items.slice().sort(function(a,b){return (b.tanggal||"").localeCompare(a.tanggal||"")});
+    g.innerHTML=urut.map(function(ga){
+      var gb=ga.gambar?'<img src="'+esc(ga.gambar)+'" alt="'+esc(ga.judul)+'">':'<span>'+(IKON_KAT[ga.kategori]||"📷")+'</span>';
+      return '<div class="kartu kartu-galeri reveal" data-gal="'+ga.id+'">'+
+        '<div class="gb">'+gb+'</div>'+
+        '<div class="badan"><h3>'+esc(ga.judul)+'</h3>'+
+        '<div class="ket">'+esc(cuplikan(ga.ket,100))+'</div>'+
+        '<div class="tgl">📷 '+esc(ga.kategori||"Dokumentasi")+' • 📅 '+tglIndo(ga.tanggal)+'</div></div></div>';
+    }).join("");
+    g.querySelectorAll("[data-gal]").forEach(function(el){
+      el.addEventListener("click",function(){
+        var gid=el.getAttribute("data-gal");
+        var ga=data.galeri.filter(function(x){return x.id===gid})[0];
+        if(ga)bukaLightbox(ga);
+      });
+    });
+    observeReveal(g);
+  }
+
+  /* ============================================================
+     LIGHTBOX
+  ============================================================ */
+  function bukaLightbox(ga){
+    var lb=document.getElementById("lightbox");
+    var img=document.getElementById("lightboxImg");
+    var cap=document.getElementById("lightboxCap");
+    if(ga.gambar){
+      img.src=ga.gambar;img.alt=ga.judul;
+      cap.textContent=ga.judul+" — "+(ga.kategori||"");
+      lb.classList.add("aktif");
+    }else{
+      toast("Tidak ada gambar pada dokumentasi ini","info");
+    }
+  }
+  document.getElementById("lightbox").addEventListener("click",function(){
+    this.classList.remove("aktif");
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      document.getElementById("lightbox").classList.remove("aktif");
+      tutupModal();
+    }
+  });
+
+  /* ============================================================
+     MODAL HELPER
+  ============================================================ */
+  function bukaModal(judul,body,foot){
+    var m=document.getElementById("modalAdmin");
+    document.getElementById("modalJudul").textContent=judul;
+    document.getElementById("modalBody").innerHTML=body;
+    var head=m.querySelector(".modal-head");
+    if(foot!==undefined){
+      var ex=head.querySelector(".modal-foot");
+      if(ex)ex.remove();
+      if(foot){
+        var f=document.createElement("div");
+        f.className="modal-foot";f.innerHTML=foot;
+        head.parentNode.insertBefore(f,head.nextSibling);
+      }
+    }else{
+      var ex2=head.parentNode.querySelector(".modal-foot");
+      if(ex2)ex2.remove();
+    }
+    m.classList.add("aktif");
+    document.body.style.overflow="hidden";
+  }
+  function tutupModal(){
+    var m=document.getElementById("modalAdmin");
+    m.classList.remove("aktif");
+    document.body.style.overflow="";
+    var f=m.querySelector(".modal-foot");if(f)f.remove();
+  }
+  document.getElementById("modalTutup").addEventListener("click",tutupModal);
+  document.getElementById("modalAdmin").addEventListener("click",function(e){
+    if(e.target===this)tutupModal();
+  });
+
+  /* ============================================================
+     ADMIN: LOGIN
+  ============================================================ */
+  function pwdSaatIni(){
+    try{return localStorage.getItem(KEY_PWD)||PWD_DEFAULT}catch(e){return PWD_DEFAULT}
+  }
+  function bukaLogin(){
+    var body='<div class="login-body">'+
+      '<div style="font-size:3rem;margin-bottom:10px">🔐</div>'+
+      '<h2 style="color:var(--biru);margin-bottom:6px">Panel Kelola Guru</h2>'+
+      '<p style="color:var(--abu);font-size:.9rem;margin-bottom:18px">Masukkan kata sandi untuk mengelola berita, pengumuman, tugas kelas, dan dokumentasi.</p>'+
+      '<div class="form-group" style="text-align:left"><label>Kata Sandi</label>'+
+      '<input type="password" id="pwdInput" placeholder="Masukkan kata sandi" autocomplete="current-password"></div>'+
+      '<button class="btn btn-utama" id="pwdMasuk" style="width:100%;justify-content:center">Masuk →</button>'+
+      '<p style="margin-top:14px;font-size:.8rem;color:var(--abu-2)">Kata sandi default: <code style="background:var(--abu-muda);padding:2px 6px;border-radius:4px">tinggarjaya2025</code>. Anda bisa mengubahnya setelah masuk.</p>'+
+      '</div>';
+    bukaModal("Login Guru",body,"");
+    var inp=document.getElementById("pwdInput");
+    inp.focus();
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter")cobaLogin()});
+    document.getElementById("pwdMasuk").addEventListener("click",cobaLogin);
+  }
+  function cobaLogin(){
+    var v=document.getElementById("pwdInput").value;
+    if(v===pwdSaatIni()){toast("Berhasil masuk. Selamat mengelola!","sukses");bukaAdmin()}
+    else{toast("Kata sandi salah","error")}
+  }
+
+  /* ============================================================
+     ADMIN: PANEL UTAMA
+  ============================================================ */
+  function bukaAdmin(){
+    var body=
+      '<div class="admin-info">👋 Halo, Guru! Pilih kategori untuk menambah atau menghapus konten. Semua perubahan tersimpan otomatis di browser ini.</div>'+
+      '<div class="admin-tabs">'+
+        '<button class="admin-tab aktif" data-tab="berita">📰 Berita</button>'+
+        '<button class="admin-tab" data-tab="pengumuman">🔔 Pengumuman</button>'+
+        '<button class="admin-tab" data-tab="tugas">📝 Tugas</button>'+
+        '<button class="admin-tab" data-tab="galeri">🖼️ Galeri</button>'+
+        '<button class="admin-tab" data-tab="pengaturan">⚙️ Pengaturan</button>'+
+      '</div>'+
+      '<div id="adminPane"></div>';
+    bukaModal("Panel Kelola",body,"");
+    var tabs=document.querySelectorAll(".admin-tab");
+    tabs.forEach(function(t){
+      t.addEventListener("click",function(){
+        tabs.forEach(function(x){x.classList.remove("aktif")});
+        t.classList.add("aktif");
+        muatPane(t.getAttribute("data-tab"));
+      });
+    });
+    muatPane("berita");
+  }
+
+  function muatPane(tab){
+    var p=document.getElementById("adminPane");
+    if(tab==="berita")p.innerHTML=paneBerita();
+    else if(tab==="pengumuman")p.innerHTML=panePeng();
+    else if(tab==="tugas")p.innerHTML=paneTugas();
+    else if(tab==="galeri")p.innerHTML=paneGaleri();
+    else if(tab==="pengaturan")p.innerHTML=panePengaturan();
+    pasangEventPane(tab);
+  }
+
+  /* ----- PANE: BERITA ----- */
+  function paneBerita(){
+    var data=muat();
+    var list=(data.berita||[]).map(function(b){
+      var th=b.gambar?'<img src="'+esc(b.gambar)+'">':'📰';
+      return '<div class="admin-item"><div class="thumb">'+th+'</div><div class="info"><b>'+esc(b.judul)+'</b><small>'+tglIndo(b.tanggal)+' • '+esc(b.kategori||"Umum")+'</small></div><button class="btn-danger" data-del-berita="'+b.id+'">Hapus</button></div>';
+    }).join("")||'<p style="color:var(--abu-2);text-align:center;padding:14px">Belum ada berita.</p>';
+    return '<form id="formBerita">'+
+      '<div class="form-group"><label>Judul Berita <span class="req">*</span></label><input id="bJudul" placeholder="cth. Lomba MAPSI Tingkat Kecamatan" maxlength="120"></div>'+
+      '<div class="form-group"><label>Kategori</label><input id="bKategori" placeholder="cth. Kegiatan, Prestasi, Merdeka Belajar" maxlength="40"></div>'+
+      '<div class="form-group"><label>Isi Berita <span class="req">*</span></label><textarea id="bIsi" placeholder="Tulis isi berita lengkap di sini..." maxlength="3000"></textarea></div>'+
+      '<div class="form-group"><label>Gambar (opsional)</label>'+
+        '<div class="file-zone" id="bFileZone"><span class="ic">📤</span><span class="t">Klik atau seret gambar ke sini</span><span class="s">JPG/PNG, maksimal ~1 MB</span>'+
+        '<input type="file" id="bFile" accept="image/*" hidden></div>'+
+        '<div class="file-pratinjau" id="bPratinjau"><img alt="pratinjau"></div></div>'+
+      '<div class="form-group"><label>Penulis</label><input id="bPenulis" placeholder="Nama guru / Tim Jaya 1" maxlength="60"></div>'+
+      '<button type="submit" class="btn btn-utama" style="width:100%;justify-content:center">＋ Tambah Berita</button>'+
+      '</form><h4 style="margin:18px 0 8px;color:var(--biru)">Daftar Berita</h4><div class="admin-list">'+list+'</div>';
+  }
+
+  /* ----- PANE: PENGUMUMAN ----- */
+  function panePeng(){
+    var data=muat();
+    var list=(data.pengumuman||[]).map(function(p){
+      var lb=p.jenis==="kelulusan"?"Kelulusan":"Kedinasan";
+      return '<div class="admin-item"><div class="thumb">🔔</div><div class="info"><b>'+esc(p.judul)+'</b><small>'+lb+' • '+tglIndo(p.tanggal)+'</small></div><button class="btn-danger" data-del-peng="'+p.id+'">Hapus</button></div>';
+    }).join("")||'<p style="color:var(--abu-2);text-align:center;padding:14px">Belum ada pengumuman.</p>';
+    return '<form id="formPeng">'+
+      '<div class="form-group"><label>Jenis Pengumuman <span class="req">*</span></label><select id="pJenis"><option value="kedinasan">Kedinasan</option><option value="kelulusan">Kelulusan</option></select></div>'+
+      '<div class="form-group"><label>Judul <span class="req">*</span></label><input id="pJudul" placeholder="cth. Libur Kedinasan Bulan Ini" maxlength="120"></div>'+
+      '<div class="form-group"><label>Isi Pengumuman <span class="req">*</span></label><textarea id="pIsi" placeholder="Tulis isi pengumuman..." maxlength="2000"></textarea></div>'+
+      '<div class="form-group"><label>Tanggal</label><input type="date" id="pTanggal" value="'+hariIni()+'"></div>'+
+      '<button type="submit" class="btn btn-utama" style="width:100%;justify-content:center">＋ Tambah Pengumuman</button>'+
+      '</form><h4 style="margin:18px 0 8px;color:var(--biru)">Daftar Pengumuman</h4><div class="admin-list">'+list+'</div>';
+  }
+
+  /* ----- PANE: TUGAS ----- */
+  function paneTugas(){
+    var data=muat();
+    var allTugas=[];
+    KELAS.forEach(function(k){(data.tugas[k]||[]).forEach(function(t){allTugas.push(Object.assign({},t,{kelas:k}))})});
+    allTugas.sort(function(a,b){return (b.tanggal||"").localeCompare(a.tanggal||"")});
+    var list=allTugas.map(function(t){
+      return '<div class="admin-item"><div class="thumb">📝</div><div class="info"><b>'+esc(t.judul)+'</b><small>'+t.kelas+' • '+esc(t.mapel||"")+' • '+tglIndo(t.tanggal)+'</small></div><button class="btn-danger" data-del-tugas="'+t.id+'" data-kelas="'+t.kelas+'">Hapus</button></div>';
+    }).join("")||'<p style="color:var(--abu-2);text-align:center;padding:14px">Belum ada tugas.</p>';
+    return '<form id="formTugas">'+
+      '<div class="form-group"><label>Kelas <span class="req">*</span></label><select id="tKelas">'+KELAS.map(function(k){return '<option>'+k+'</option>'}).join("")+'</select></div>'+
+      '<div class="form-group"><label>Mata Pelajaran</label><input id="tMapel" placeholder="cth. Matematika, Bahasa Indonesia" maxlength="40"></div>'+
+      '<div class="form-group"><label>Judul Tugas <span class="req">*</span></label><input id="tJudul" placeholder="cth. Latihan Penjumlahan Halaman 25" maxlength="120"></div>'+
+      '<div class="form-group"><label>Deskripsi / Instruksi <span class="req">*</span></label><textarea id="tDesc" placeholder="Petunjuk pengerjaan tugas..." maxlength="1000"></textarea></div>'+
+      '<div class="form-group"><label>Tanggal</label><input type="date" id="tTanggal" value="'+hariIni()+'"></div>'+
+      '<button type="submit" class="btn btn-hijau" style="width:100%;justify-content:center">＋ Tambah Tugas</button>'+
+      '</form><h4 style="margin:18px 0 8px;color:var(--biru)">Daftar Tugas</h4><div class="admin-list">'+list+'</div>';
+  }
+
+  /* ----- PANE: GALERI ----- */
+  function paneGaleri(){
+    var data=muat();
+    var list=(data.galeri||[]).map(function(g){
+      var th=g.gambar?'<img src="'+esc(g.gambar)+'">':(IKON_KAT[g.kategori]||"📷");
+      return '<div class="admin-item"><div class="thumb">'+th+'</div><div class="info"><b>'+esc(g.judul)+'</b><small>'+esc(g.kategori||"")+' • '+tglIndo(g.tanggal)+'</small></div><button class="btn-danger" data-del-galeri="'+g.id+'">Hapus</button></div>';
+    }).join("")||'<p style="color:var(--abu-2);text-align:center;padding:14px">Belum ada dokumentasi.</p>';
+    var opts=Object.keys(IKON_KAT).map(function(k){return '<option>'+k+'</option>'}).join("");
+    return '<form id="formGaleri">'+
+      '<div class="form-group"><label>Kategori <span class="req">*</span></label><select id="gKategori">'+opts+'</select></div>'+
+      '<div class="form-group"><label>Judul Dokumentasi <span class="req">*</span></label><input id="gJudul" placeholder="cth. Lomba MAPSI Tingkat Kecamatan" maxlength="120"></div>'+
+      '<div class="form-group"><label>Keterangan</label><textarea id="gKet" placeholder="Deskripsi singkat kegiatan..." maxlength="500"></textarea></div>'+
+      '<div class="form-group"><label>Foto <span class="req">*</span></label>'+
+        '<div class="file-zone" id="gFileZone"><span class="ic">📤</span><span class="t">Klik atau seret foto ke sini</span><span class="s">JPG/PNG, maksimal ~1 MB</span>'+
+        '<input type="file" id="gFile" accept="image/*" hidden></div>'+
+        '<div class="file-pratinjau" id="gPratinjau"><img alt="pratinjau"></div></div>'+
+      '<div class="form-group"><label>Tanggal</label><input type="date" id="gTanggal" value="'+hariIni()+'"></div>'+
+      '<button type="submit" class="btn btn-emas" style="width:100%;justify-content:center">＋ Tambah Dokumentasi</button>'+
+      '</form><h4 style="margin:18px 0 8px;color:var(--biru)">Daftar Dokumentasi</h4><div class="admin-list">'+list+'</div>';
+  }
+
+  /* ----- PANE: PENGATURAN ----- */
+  function panePengaturan(){
+    return '<div class="admin-info">💾 Cadangkan data: ekspor seluruh postingan ke file JSON, lalu impor kembali di browser lain jika berpindah perangkat.</div>'+
+      '<div style="display:grid;gap:12px">'+
+        '<button class="btn btn-hijau" id="btnExport" style="justify-content:center">⬇️ Ekspor Semua Data (JSON)</button>'+
+        '<div class="form-group"><label>Impor Data dari File JSON</label>'+
+        '<div class="file-zone" id="impFileZone"><span class="ic">📤</span><span class="t">Klik atau seret file .json</span><span class="s">Akan menimpa data saat ini</span>'+
+        '<input type="file" id="impFile" accept="application/json,.json" hidden></div></div>'+
+      '</div>'+
+      '<hr style="margin:20px 0;border:none;border-top:1px solid var(--garis)">'+
+      '<h4 style="color:var(--biru);margin-bottom:12px">🔑 Ubah Kata Sandi</h4>'+
+      '<form id="formPwd">'+
+      '<div class="form-group"><label>Kata Sandi Lama</label><input type="password" id="pwdLama" autocomplete="current-password"></div>'+
+      '<div class="form-group"><label>Kata Sandi Baru</label><input type="password" id="pwdBaru" autocomplete="new-password" placeholder="Minimal 6 karakter"></div>'+
+      '<div class="form-group"><label>Ulangi Kata Sandi Baru</label><input type="password" id="pwdUlang" autocomplete="new-password"></div>'+
+      '<button type="submit" class="btn btn-utama" style="width:100%;justify-content:center">Ubah Kata Sandi</button>'+
+      '</form>'+
+      '<hr style="margin:20px 0;border:none;border-top:1px solid var(--garis)">'+
+      '<button class="btn btn-danger" id="btnReset" style="width:100%;justify-content:center">🗑️ Reset Semua Data ke Awal</button>';
+  }
+
+  /* ============================================================
+     ADMIN: PASANG EVENT PER PANE
+  ============================================================ */
+  function pasangEventPane(tab){
+    if(tab==="berita")pasangBerita();
+    else if(tab==="pengumuman")pasangPeng();
+    else if(tab==="tugas")pasangTugas();
+    else if(tab==="galeri")pasangGaleri();
+    else if(tab==="pengaturan")pasangPengaturan();
+  }
+
+  // Upload gambar → data URL (dengan batas ukuran)
+  function siapkanFileZone(zoneId,fileId,prevId){
+    var zone=document.getElementById(zoneId);
+    var file=document.getElementById(fileId);
+    var prev=document.getElementById(prevId);
+    var dataUrl=null;
+    zone.addEventListener("click",function(){file.click()});
+    zone.addEventListener("dragover",function(e){e.preventDefault();zone.classList.add("drag")});
+    zone.addEventListener("dragleave",function(){zone.classList.remove("drag")});
+    zone.addEventListener("drop",function(e){
+      e.preventDefault();zone.classList.remove("drag");
+      if(e.dataTransfer.files&&e.dataTransfer.files[0]){file.files=e.dataTransfer.files;handleFile(e.dataTransfer.files[0])}
+    });
+    file.addEventListener("change",function(){if(file.files[0])handleFile(file.files[0])});
+    function handleFile(f){
+      if(!f.type.startsWith("image/")){toast("File harus berupa gambar","error");return}
+      if(f.size>1200000){toast("Ukuran gambar terlalu besar (maks ~1 MB)","error");return}
+      var r=new FileReader();
+      r.onload=function(){
+        dataUrl=r.result;
+        prev.querySelector("img").src=dataUrl;
+        prev.classList.add("ada");
+        zone.querySelector(".t").textContent="Gambar terpilih: "+esc(f.name);
+      };
+      r.readAsDataURL(f);
+    }
+    return{
+      ambil:function(){var v=dataUrl;dataUrl=null;prev.classList.remove("ada");zone.querySelector(".t").textContent="Klik atau seret gambar ke sini";return v}
+    };
+  }
+
+  function pasangBerita(){
+    var upl=siapkanFileZone("bFileZone","bFile","bPratinjau");
+    var form=document.getElementById("formBerita");
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var j=document.getElementById("bJudul").value.trim();
+      var isi=document.getElementById("bIsi").value.trim();
+      if(!j||!isi){toast("Judul dan isi wajib diisi","error");return}
+      var data=muat();
+      data.berita.push({id:id(),judul:j,isi:isi,kategori:(document.getElementById("bKategori").value.trim()||"Umum"),gambar:upl.ambil()||"",penulis:(document.getElementById("bPenulis").value.trim()||"Tim Jaya 1"),tanggal:hariIni()});
+      simpan(data);
+      toast("Berita berhasil ditambahkan","sukses");
+      renderBerita();muatPane("berita");
+    });
+    pasangHapus("[data-del-berita]",function(idH,data){
+      data.berita=data.berita.filter(function(b){return b.id!==idH});
+    },renderBerita,"berita");
+  }
+
+  function pasangPeng(){
+    var form=document.getElementById("formPeng");
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var j=document.getElementById("pJudul").value.trim();
+      var isi=document.getElementById("pIsi").value.trim();
+      if(!j||!isi){toast("Judul dan isi wajib diisi","error");return}
+      var data=muat();
+      data.pengumuman.push({id:id(),judul:j,isi:isi,jenis:document.getElementById("pJenis").value,tanggal:document.getElementById("pTanggal").value||hariIni()});
+      simpan(data);
+      toast("Pengumuman berhasil ditambahkan","sukses");
+      renderPeng();muatPane("pengumuman");
+    });
+    pasangHapus("[data-del-peng]",function(idH,data){
+      data.pengumuman=data.pengumuman.filter(function(p){return p.id!==idH});
+    },renderPeng,"pengumuman");
+  }
+
+  function pasangTugas(){
+    var form=document.getElementById("formTugas");
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var j=document.getElementById("tJudul").value.trim();
+      var d=document.getElementById("tDesc").value.trim();
+      if(!j||!d){toast("Judul dan deskripsi wajib diisi","error");return}
+      var data=muat();
+      var k=document.getElementById("tKelas").value;
+      if(!data.tugas[k])data.tugas[k]=[];
+      data.tugas[k].push({id:id(),judul:j,desc:d,mapel:(document.getElementById("tMapel").value.trim()||"Umum"),tanggal:document.getElementById("tTanggal").value||hariIni()});
+      simpan(data);
+      toast("Tugas "+k+" berhasil ditambahkan","sukses");
+      kelasAktif=k;renderTugas();muatPane("tugas");
+    });
+    pasangHapus("[data-del-tugas]",function(idH,data,el){
+      var k=el.getAttribute("data-kelas");
+      if(data.tugas[k])data.tugas[k]=data.tugas[k].filter(function(t){return t.id!==idH});
+    },renderTugas,"tugas");
+  }
+
+  function pasangGaleri(){
+    var upl=siapkanFileZone("gFileZone","gFile","gPratinjau");
+    var form=document.getElementById("formGaleri");
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var j=document.getElementById("gJudul").value.trim();
+      var img=upl.ambil();
+      if(!j){toast("Judul wajib diisi","error");return}
+      if(!img){toast("Foto dokumentasi wajib diunggah","error");return}
+      var data=muat();
+      data.galeri.push({id:id(),judul:j,ket:(document.getElementById("gKet").value.trim()||""),kategori:document.getElementById("gKategori").value,gambar:img,tanggal:document.getElementById("gTanggal").value||hariIni()});
+      simpan(data);
+      toast("Dokumentasi berhasil ditambahkan","sukses");
+      renderGaleri();muatPane("galeri");
+    });
+    pasangHapus("[data-del-galeri]",function(idH,data){
+      data.galeri=data.galeri.filter(function(g){return g.id!==idH});
+    },renderGaleri,"galeri");
+  }
+
+  function pasangHapus(sel,hapusFn,renderFn,pane){
+    var attr=sel.match(/data-del-[a-z]+/)[0];
+    document.querySelectorAll(sel).forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var idH=btn.getAttribute(attr);
+        if(!confirm("Yakin ingin menghapus item ini? Tindakan tidak dapat dibatalkan."))return;
+        var data=muat();
+        hapusFn(idH,data,btn);
+        simpan(data);
+        toast("Item dihapus","sukses");
+        renderFn();muatPane(pane);
+      });
+    });
+  }
+
+  function pasangPengaturan(){
+    // Export
+    document.getElementById("btnExport").addEventListener("click",function(){
+      var data=muat();
+      var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download="sdn1-tinggarjaya-data-"+hariIni()+".json";
+      document.body.appendChild(a);a.click();a.remove();
+      URL.revokeObjectURL(url);
+      toast("Data diekspor","sukses");
+    });
+    // Import
+    var zone=document.getElementById("impFileZone");
+    var file=document.getElementById("impFile");
+    zone.addEventListener("click",function(){file.click()});
+    zone.addEventListener("dragover",function(e){e.preventDefault();zone.classList.add("drag")});
+    zone.addEventListener("dragleave",function(){zone.classList.remove("drag")});
+    zone.addEventListener("drop",function(e){e.preventDefault();zone.classList.remove("drag");if(e.dataTransfer.files[0]){file.files=e.dataTransfer.files;imp(file.files[0])}});
+    file.addEventListener("change",function(){if(file.files[0])imp(file.files[0])});
+    function imp(f){
+      var r=new FileReader();
+      r.onload=function(){
+        try{
+          var p=JSON.parse(r.result);
+          if(!p.berita||!p.pengumuman||!p.tugas||!p.galeri)throw new Error("struktur");
+          if(!confirm("Impor akan menimpa semua data saat ini. Lanjutkan?"))return;
+          simpan(p);renderBerita();renderPeng();renderTugas();renderGaleri();
+          toast("Data berhasil diimpor","sukses");muatPane("pengaturan");
+        }catch(err){toast("File JSON tidak valid","error")}
+      };
+      r.readAsText(f);
+    }
+    // Ubah password
+    var fp=document.getElementById("formPwd");
+    fp.addEventListener("submit",function(e){
+      e.preventDefault();
+      var lama=document.getElementById("pwdLama").value;
+      var baru=document.getElementById("pwdBaru").value;
+      var ulang=document.getElementById("pwdUlang").value;
+      if(lama!==pwdSaatIni()){toast("Kata sandi lama salah","error");return}
+      if(baru.length<6){toast("Kata sandi baru minimal 6 karakter","error");return}
+      if(baru!==ulang){toast("Kata sandi baru tidak cocok","error");return}
+      localStorage.setItem(KEY_PWD,baru);
+      toast("Kata sandi berhasil diubah","sukses");
+      fp.reset();
+    });
+    // Reset
+    document.getElementById("btnReset").addEventListener("click",function(){
+      if(!confirm("PERINGATAN: Semua berita, pengumuman, tugas, dan dokumentasi akan dihapus dan dikembalikan ke data awal. Lanjutkan?"))return;
+      localStorage.removeItem(KEY_DATA);
+      renderBerita();renderPeng();renderTugas();renderGaleri();
+      toast("Data direset ke awal","sukses");muatPane("pengaturan");
+    });
+  }
+
+  /* ============================================================
+     NAVIGASI: hamburger + scroll aktif + smooth
+  ============================================================ */
+  function pasangNav(){
+    var hamb=document.getElementById("hamburger");
+    var menu=document.getElementById("menu");
+    hamb.addEventListener("click",function(){
+      var aktif=menu.classList.toggle("aktif");
+      hamb.classList.toggle("aktif",aktif);
+      hamb.setAttribute("aria-expanded",aktif?"true":"false");
+    });
+    // tutup menu saat klik link
+    menu.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click",function(){
+        menu.classList.remove("aktif");hamb.classList.remove("aktif");
+        hamb.setAttribute("aria-expanded","false");
+      });
+    });
+    // shadow + aktif saat scroll
+    var nav=document.getElementById("nav");
+    window.addEventListener("scroll",function(){
+      if(window.scrollY>20)nav.classList.add("gulir");else nav.classList.remove("gulir");
+      // highlight menu aktif
+      var pos=window.scrollY+100;
+      var sections=document.querySelectorAll("section[id], footer[id]");
+      var idAktif=null;
+      sections.forEach(function(s){
+        if(s.offsetTop<=pos)idAktif=s.id;
+      });
+      menu.querySelectorAll("a").forEach(function(a){
+        a.classList.toggle("aktif",a.getAttribute("href")==="#"+idAktif);
+      });
+    },{passive:true});
+    // kartu administrasi/agenda → filter galeri
+    document.querySelectorAll("[data-jenis]").forEach(function(el){
+      el.addEventListener("click",function(e){
+        e.preventDefault();
+        var j=el.getAttribute("data-jenis");
+        var gal=document.getElementById("galeri");
+        // gulir ke galeri dulu
+        gal.scrollIntoView({behavior:"smooth"});
+        // tunggu sebentar lalu filter
+        setTimeout(function(){renderGaleri(j);toast("Menampilkan dokumentasi: "+j,"info")},400);
+      });
+    });
+  }
+
+  /* ============================================================
+     ANIMASI REVEAL (IntersectionObserver)
+  ============================================================ */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("visible");io.unobserve(en.target)}
+    });
+  },{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+  function observeReveal(root){
+    (root||document).querySelectorAll(".reveal:not(.visible)").forEach(function(el){io.observe(el)});
+  }
+
+  /* ============================================================
+     INISIALISASI
+  ============================================================ */
+  function init(){
+    renderGuru();
+    renderBerita();
+    renderPeng();
+    renderTugas();
+    renderGaleri();
+    pasangNav();
+    observeReveal(document);
+    // tombol kelola
+    document.getElementById("btnKelola").addEventListener("click",bukaLogin);
+    // toast sambutan (sekali)
+    setTimeout(function(){toast("Selamat datang! Klik tombol Kelola untuk posting berita baru.","info")},800);
+  }
+  if(document.readyState!=="loading")init();
+  else document.addEventListener("DOMContentLoaded",init);
+})();
+</script>
+</body>
+</html>
